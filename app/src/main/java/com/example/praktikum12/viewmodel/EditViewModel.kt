@@ -1,27 +1,17 @@
 package com.example.praktikum12.viewmodel
 
-import okhttp3.Response
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.example.praktikum12.repositori.RepositoryDataSiswa
+import com.example.praktikum12.uicontroller.route.DestinasiEdit
+import kotlinx.coroutines.launch
+import retrofit2.Response
 
-class EditViewModel {
-    private fun validasiInput(uiState: DetailSiswa = uiStateSiswa.detailSiswa): Boolean{
-        returm with(uiState){
-            nama.isNotBlank() && alamat.isNotBlank() && telpon.isNotBlank()
-        }
-    }
-
-
-    suspend fun editSatuSiswa(){
-        if (validasiInput(uiStateSiswa.detailSiswa)){
-            val call: Response<Void> = repositoryDataSiswa.editSatuSiswa(
-                idSiswa
-                        uiStateSiswa.detailSiswa.toDataSiswa()
-            )
-            if (call.isSuccessful){
-                println("Update Sukses: ${call.message()}")
-            }
-            else{
-                println("Update Erorr: ")
-            }
-        }
-    }
-}
+class EditViewModel(
+    savedStateHandle: SavedStateHandle,
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel()
