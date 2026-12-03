@@ -13,3 +13,10 @@ interface ContainerApp {
     val repositoryDataSiswa: RepositoryDataSiswa
 }
 
+class DefaultContainerApp : ContainerApp {
+    private val baseurl = "http://10.173.76.239:8000/"
+
+    val logging = HttpLoggingInterceptor().apply {
+        level = HttpLoggingInterceptor.Level.BODY
+    }
+
