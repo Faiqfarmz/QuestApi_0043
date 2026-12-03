@@ -1,4 +1,4 @@
-package com.example.mydatasiswa.ui.theme
+package com.example.praktikum12.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

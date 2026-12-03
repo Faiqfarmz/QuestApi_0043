@@ -1,7 +1,7 @@
-package com.example.mydatasiswa.repositori
+package com.example.praktikum12.repositori
 
 import android.app.Application
-import com.example.mydatasiswa.apiservice.ServiceApiSiswa
+import com.example.praktikum12.apiservice.ServiceApiSiswa
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType

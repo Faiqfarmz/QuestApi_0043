@@ -1,4 +1,4 @@
-package com.example.mydatasiswa.modeldata
+package com.example.praktikum12.modeldata
 
 import kotlinx.serialization.Serializable
 
