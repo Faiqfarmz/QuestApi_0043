@@ -1,3 +1,4 @@
+
 package com.example.praktikum12.view
 
 import androidx.annotation.StringRes
@@ -37,7 +38,6 @@ import com.example.praktikum12.R
 import com.example.praktikum12.modeldata.DataSiswa
 import com.example.praktikum12.uicontroller.route.DestinasiDetail
 import com.example.praktikum12.uicontroller.viewmodel.DetailViewModel
-import com.example.praktikum12.uicontroller.viewmodel.PenyediaViewModel
 import com.example.praktikum12.uicontroller.viewmodel.StatusUIDetail
 import com.example.praktikum12.viewmodel.PenyediaViewModel
 import kotlinx.coroutines.launch
@@ -48,7 +48,9 @@ fun DetailSiswaScreen(
     navigateToEditItem: (Int) -> Unit,
     navigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: DetailViewModel = viewModel(factory = PenyediaViewModel.Factory)
+    viewModel: DetailViewModel = viewModel(
+        factory = PenyediaViewModel.Factory
+    )
 ) {
     Scaffold(
         topBar = {
@@ -60,15 +62,20 @@ fun DetailSiswaScreen(
         },
         floatingActionButton = {
             val uiState = viewModel.statusUIDetail
+
             FloatingActionButton(
                 onClick = {
                     when (uiState) {
-                        is StatusUIDetail.Success -> navigateToEditItem(uiState.satuSiswa.id)
+                        is StatusUIDetail.Success -> {
+                            navigateToEditItem(uiState.satuSiswa.id)
+                        }
                         else -> {}
                     }
                 },
                 shape = MaterialTheme.shapes.medium,
-                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_large))
+                modifier = Modifier.padding(
+                    dimensionResource(id = R.dimen.padding_large)
+                )
             ) {
                 Icon(
                     imageVector = Icons.Default.Edit,
@@ -79,6 +86,7 @@ fun DetailSiswaScreen(
         modifier = modifier
     ) { innerPadding ->
         val coroutineScope = rememberCoroutineScope()
+
         BodyDetailDataSiswa(
             statusUIDetail = viewModel.statusUIDetail,
             onDelete = {
@@ -101,21 +109,30 @@ private fun BodyDetailDataSiswa(
     modifier: Modifier = Modifier
 ) {
     Column(
-        modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium)),
-        verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+        modifier = modifier.padding(
+            dimensionResource(id = R.dimen.padding_medium)
+        ),
+        verticalArrangement = Arrangement.spacedBy(
+            dimensionResource(id = R.dimen.padding_medium)
+        )
     ) {
-        var deleteConfirmationRequired by rememberSaveable { mutableStateOf(false) }
+        var deleteConfirmationRequired by rememberSaveable {
+            mutableStateOf(false)
+        }
 
         when (statusUIDetail) {
             is StatusUIDetail.Success -> DetailDataSiswa(
                 siswa = statusUIDetail.satuSiswa,
                 modifier = Modifier.fillMaxWidth()
             )
+
             else -> {}
         }
 
         OutlinedButton(
-            onClick = { deleteConfirmationRequired = true },
+            onClick = {
+                deleteConfirmationRequired = true
+            },
             shape = MaterialTheme.shapes.small,
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -128,8 +145,12 @@ private fun BodyDetailDataSiswa(
                     deleteConfirmationRequired = false
                     onDelete()
                 },
-                onDeleteCancel = { deleteConfirmationRequired = false },
-                modifier = Modifier.padding(dimensionResource(id = R.dimen.padding_medium))
+                onDeleteCancel = {
+                    deleteConfirmationRequired = false
+                },
+                modifier = Modifier.padding(
+                    dimensionResource(id = R.dimen.padding_medium)
+                )
             )
         }
     }
@@ -151,22 +172,32 @@ fun DetailDataSiswa(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(dimensionResource(id = R.dimen.padding_medium)),
-            verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
+            verticalArrangement = Arrangement.spacedBy(
+                dimensionResource(id = R.dimen.padding_medium)
+            )
         ) {
             BarisDetailData(
                 labelResID = R.string.nama1,
                 itemDetail = siswa.nama,
-                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(id = R.dimen.padding_medium)
+                )
             )
+
             BarisDetailData(
                 labelResID = R.string.alamat1,
                 itemDetail = siswa.alamat,
-                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(id = R.dimen.padding_medium)
+                )
             )
+
             BarisDetailData(
                 labelResID = R.string.telpon1,
                 itemDetail = siswa.telepon,
-                modifier = Modifier.padding(horizontal = dimensionResource(id = R.dimen.padding_medium))
+                modifier = Modifier.padding(
+                    horizontal = dimensionResource(id = R.dimen.padding_medium)
+                )
             )
         }
     }
@@ -181,7 +212,10 @@ private fun BarisDetailData(
     Row(modifier = modifier) {
         Text(text = stringResource(labelResID))
         Spacer(modifier = Modifier.weight(1f))
-        Text(text = itemDetail, fontWeight = FontWeight.Bold)
+        Text(
+            text = itemDetail,
+            fontWeight = FontWeight.Bold
+        )
     }
 }
 
@@ -193,8 +227,12 @@ private fun DeleteConfirmationDialog(
 ) {
     AlertDialog(
         onDismissRequest = { /* Do nothing */ },
-        title = { Text(stringResource(R.string.attention)) },
-        text = { Text(stringResource(R.string.tanya)) },
+        title = {
+            Text(stringResource(R.string.attention))
+        },
+        text = {
+            Text(stringResource(R.string.tanya))
+        },
         modifier = modifier,
         dismissButton = {
             TextButton(onClick = onDeleteCancel) {

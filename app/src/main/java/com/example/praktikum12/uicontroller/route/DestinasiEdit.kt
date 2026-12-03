@@ -1,8 +1,10 @@
 package com.example.praktikum12.uicontroller.route
 
-object DestinasiEdit {
+import com.example.praktikum12.R
+
+object DestinasiEdit : DestinasiNavigasi {
     override val route = "item_edit"
     override val titleRes = R.string.edit_siswa
     const val itemIdArg = "idSiswa"
-    val routeWithArgs = "$route/{$ite}"
+    val routeWithArgs = "$route/{$itemIdArg}"
 }

@@ -1,5 +1,4 @@
-package com.example.praktikum12.viewmodel
-
+package com.example.praktikum12.uicontroller.viewmodel
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -18,7 +17,9 @@ sealed interface StatusUiSiswa {
     object Loading : StatusUiSiswa
 }
 
-class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
+class HomeViewModel(
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
     var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
@@ -32,10 +33,16 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
             listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
             } catch (e: IOException) {
+                println("Error loadSiswa (IOException): ${e.message}")
+                e.printStackTrace()
                 StatusUiSiswa.Error
             } catch (e: HttpException) {
+                println("Error loadSiswa (HttpException): ${e.code()} ${e.message()}")
+                e.printStackTrace()
                 StatusUiSiswa.Error
             } catch (e: Exception) {
+                println("Error loadSiswa (Exception): ${e.message}")
+                e.printStackTrace()
                 StatusUiSiswa.Error
             }
         }
